@@ -13,8 +13,8 @@
   function menu(box, items) {
     box.textContent = "";
     items.forEach(function (p) {
-      var href = link(p), row = el(href && p.live ? "a" : "div", href && p.live ? "" : "soon-item");
-      if (href && p.live) row.href = href; else row.setAttribute("aria-disabled", "true");
+      var href = p.page || (p.live ? p.url : ""), row = el(href ? "a" : "div", href ? (p.live ? "" : "soon-link") : "soon-item");
+      if (href) row.href = href; else row.setAttribute("aria-disabled", "true");
       var mi = el("span", "mi"); mi.appendChild(icon(p.icon)); row.appendChild(mi);
       var t = el("span"), b = el("b", null, p.name); b.appendChild(tag(p)); t.appendChild(b); t.appendChild(el("span", "d", p.tagline)); row.appendChild(t);
       box.appendChild(row);
@@ -32,6 +32,7 @@
       body.appendChild(el("p", null, (p.description || p.tagline || "").slice(0, 200)));
       var foot = el("div", "foot");
       if (href && p.live) { var l = el("a", "link", "Learn more "); l.href = href; l.insertAdjacentHTML("beforeend", ARROW); foot.appendChild(l); }
+      else if (p.page) { var w = el("a", "link", "See details "); w.href = p.page; w.insertAdjacentHTML("beforeend", ARROW); foot.appendChild(w); }
       else { var c = el("span", "closed"); c.insertAdjacentHTML("beforeend", LOCK); c.appendChild(document.createTextNode("Coming soon")); foot.appendChild(c); }
       body.appendChild(foot); a.appendChild(art); a.appendChild(body); box.appendChild(a);
     });
